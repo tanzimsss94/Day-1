@@ -1,0 +1,11 @@
+{
+  "appId": "com.day1again.app",
+  "appName": "Day 1 Again",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#131629"
+  }
+}

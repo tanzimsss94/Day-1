@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Day 1 Again</string>
+    <string name="title_activity_main">Day 1 Again</string>
+    <string name="package_name">com.day1again.app</string>
+    <string name="custom_url_scheme">com.day1again.app</string>
+</resources>

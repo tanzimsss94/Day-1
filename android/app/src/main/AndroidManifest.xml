@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -22,7 +25,152 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="day1again" android:host="open" />
+            </intent-filter>
+
         </activity>
+
+        <!-- Widget Configuration Screen -->
+        <activity
+            android:name=".widgets.WidgetConfigureActivity"
+            android:label="@string/widget_config_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Boot / Update Receiver -->
+        <receiver
+            android:name=".widgets.WidgetBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 1. Streak Widget (Small 2x2) -->
+        <receiver
+            android:name=".widgets.StreakWidgetProvider"
+            android:label="@string/widget_streak_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_streak" />
+        </receiver>
+
+        <!-- 2. Money Saved Widget (Small/Medium) -->
+        <receiver
+            android:name=".widgets.MoneySavedWidgetProvider"
+            android:label="@string/widget_money_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_money" />
+        </receiver>
+
+        <!-- 3. Time Saved Widget (Small) -->
+        <receiver
+            android:name=".widgets.TimeSavedWidgetProvider"
+            android:label="@string/widget_time_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_time" />
+        </receiver>
+
+        <!-- 4. Next Trophy Widget (Medium) -->
+        <receiver
+            android:name=".widgets.NextTrophyWidgetProvider"
+            android:label="@string/widget_trophy_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_trophy" />
+        </receiver>
+
+        <!-- 5. Daily Quote Widget (Medium/Large) -->
+        <receiver
+            android:name=".widgets.DailyQuoteWidgetProvider"
+            android:label="@string/widget_quote_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_quote" />
+        </receiver>
+
+        <!-- 6. Motivation Reason Widget (Medium) -->
+        <receiver
+            android:name=".widgets.MotivationWidgetProvider"
+            android:label="@string/widget_motivation_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_motivation" />
+        </receiver>
+
+        <!-- 7. Craving SOS Widget (Small) -->
+        <receiver
+            android:name=".widgets.CravingSosWidgetProvider"
+            android:label="@string/widget_sos_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sos" />
+        </receiver>
+
+        <!-- 8. Multi-Habit List Widget (Large) -->
+        <receiver
+            android:name=".widgets.MultiHabitWidgetProvider"
+            android:label="@string/widget_multihabit_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_multihabit" />
+        </receiver>
+
+        <!-- 9. Weekly Chart Widget (Large) -->
+        <receiver
+            android:name=".widgets.WeeklyChartWidgetProvider"
+            android:label="@string/widget_chart_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_weekly_chart" />
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -35,7 +183,4 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
-    <uses-permission android:name="android.permission.INTERNET" />
 </manifest>

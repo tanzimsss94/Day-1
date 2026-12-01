@@ -414,7 +414,9 @@ export function WidgetsView({
             </div>
 
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              {t.widgets.nativeNoteBody}
+              {lang === 'bn'
+                ? 'Android অ্যাপে ৯টি রিয়েল হোম-স্ক্রিন উইজেট অন্তর্ভুক্ত আছে। ফোনের হোম স্ক্রিনে চেপে ধরে (Long-press) → Widgets → "Day 1 Again" থেকে আপনার পছন্দের উইজেট যোগ করুন এবং থিম/রং কাস্টমাইজ করুন।'
+                : '9 real Android home-screen widgets are included in the APK! Long-press your Android home screen → Widgets → "Day 1 Again" to place Streak Ring, Money Saved, Time Reclaimed, Next Trophy, Daily Quote, Anchor Reason, Craving SOS, Multi-Habit, or Weekly Chart widgets.'}
             </p>
 
             <div className="flex gap-2.5">

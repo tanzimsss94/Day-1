@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F19"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="Customize Widget"
+            android:textColor="#F8FAFC"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/config_widget_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Choose habit, theme, accent palette, and background style."
+            android:textColor="#94A3B8"
+            android:textSize="13sp" />
+
+        <!-- Habit Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="HABIT"
+            android:textColor="#38BDF8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/config_habit_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#151C2C"
+            android:padding="10dp" />
+
+        <TextView
+            android:id="@+id/config_no_habits_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="No habits synced yet — widget will show a quick prompt until you add one in Day 1 Again."
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Theme Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="THEME MODE"
+            android:textColor="#38BDF8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/config_theme_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#151C2C"
+            android:padding="10dp">
+
+            <RadioButton
+                android:id="@+id/theme_app"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Match App Theme"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/theme_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dark Glass"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/theme_light"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Light Frosted"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/theme_amoled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AMOLED Black"
+                android:textColor="#F8FAFC" />
+        </RadioGroup>
+
+        <!-- Accent Palette -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="ACCENT PALETTE"
+            android:textColor="#38BDF8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/config_accent_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#151C2C"
+            android:padding="10dp">
+
+            <RadioButton
+                android:id="@+id/accent_app"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Match App Accent"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/accent_aurora"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aurora (Cyan / Indigo)"
+                android:textColor="#22D3EE" />
+
+            <RadioButton
+                android:id="@+id/accent_midnight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Midnight Blue"
+                android:textColor="#60A5FA" />
+
+            <RadioButton
+                android:id="@+id/accent_sunset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sunset Amber"
+                android:textColor="#FB923C" />
+
+            <RadioButton
+                android:id="@+id/accent_emerald"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Emerald"
+                android:textColor="#34D399" />
+
+            <RadioButton
+                android:id="@+id/accent_rosegold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rose Gold"
+                android:textColor="#FB7185" />
+
+            <RadioButton
+                android:id="@+id/accent_neonpurple"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Neon Purple"
+                android:textColor="#C084FC" />
+        </RadioGroup>
+
+        <!-- Background Style -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="BACKGROUND STYLE"
+            android:textColor="#38BDF8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/config_bg_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#151C2C"
+            android:padding="10dp">
+
+            <RadioButton
+                android:id="@+id/bg_gradient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Gradient Glow"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/bg_solid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Solid Card"
+                android:textColor="#F8FAFC" />
+
+            <RadioButton
+                android:id="@+id/bg_minimal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Minimal Frosted"
+                android:textColor="#F8FAFC" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/config_save_btn"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#06B6D4"
+            android:text="Place Widget"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

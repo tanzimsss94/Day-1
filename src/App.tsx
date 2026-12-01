@@ -20,6 +20,7 @@ import {
   savePersistedState,
   type PersistedAppState,
 } from './utils/storage';
+import { subscribeWidgetDeepLinks, syncStateToNativeWidgets } from './utils/widgetBridge';
 import { AddHabitModal } from './components/AddHabitModal';
 import { AppIconBadge } from './components/AppIconBadge';
 import { ConfettiBurst } from './components/ConfettiBurst';
@@ -61,10 +62,44 @@ export default function App() {
     return () => clearInterval(id);
   }, []);
 
-  // Persist state on change
+  // Persist state on change & sync native Android home screen widgets
   useEffect(() => {
     savePersistedState(state);
+    void syncStateToNativeWidgets(state);
   }, [state]);
+
+  // Refresh widget bridge when returning to foreground & subscribe to widget deep links
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState === 'visible') {
+        void syncStateToNativeWidgets(state);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [state]);
+
+  useEffect(() => {
+    return subscribeWidgetDeepLinks(({ screen, habitId }) => {
+      if (habitId) {
+        setState((prev) =>
+          prev.habits.some((h) => h.id === habitId)
+            ? { ...prev, activeHabitId: habitId }
+            : prev
+        );
+      }
+      if (screen === 'sos') {
+        setActiveTab('home');
+        setShowSOSModal(true);
+      } else if (screen === 'stats' || screen === 'widgets' || screen === 'rewards' || screen === 'settings') {
+        setShowSOSModal(false);
+        setActiveTab(screen);
+      } else {
+        setShowSOSModal(false);
+        setActiveTab('home');
+      }
+    });
+  }, []);
 
   // Apply theme mode, accent palette, and html lang attribute
   useEffect(() => {

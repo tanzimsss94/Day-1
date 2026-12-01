@@ -4,4 +4,27 @@
     <string name="title_activity_main">Day 1 Again</string>
     <string name="package_name">com.day1again.app</string>
     <string name="custom_url_scheme">com.day1again.app</string>
+
+    <!-- Widget Picker Labels & Descriptions -->
+    <string name="widget_config_title">Customize Day 1 Widget</string>
+    <string name="widget_streak_name">Streak Ring (Day N)</string>
+    <string name="widget_streak_desc">Live Day N counter with animated-style progress ring.</string>
+    <string name="widget_money_name">Money Saved</string>
+    <string name="widget_money_desc">Live savings computed automatically from your quit date.</string>
+    <string name="widget_time_name">Time Reclaimed</string>
+    <string name="widget_time_desc">Hours and days reclaimed since restarting.</string>
+    <string name="widget_trophy_name">Next Trophy Progress</string>
+    <string name="widget_trophy_desc">Live progress bar toward your next milestone trophy.</string>
+    <string name="widget_quote_name">Daily Quote</string>
+    <string name="widget_quote_desc">Warm daily encouragement right on your home screen.</string>
+    <string name="widget_motivation_name">Anchor Reason</string>
+    <string name="widget_motivation_desc">Your pinned personal reason to keep going.</string>
+    <string name="widget_sos_name">Craving SOS</string>
+    <string name="widget_sos_desc">One-tap shortcut directly into calm breathing &amp; urge timer.</string>
+    <string name="widget_multihabit_name">Multi-Habit Tracker</string>
+    <string name="widget_multihabit_desc">Top habits and live Day N streaks at a glance.</string>
+    <string name="widget_chart_name">Weekly Clean Hours</string>
+    <string name="widget_chart_desc">7-day clean-hours bar chart computed from your history.</string>
+    <string name="widget_empty_title">Add your first habit</string>
+    <string name="widget_empty_sub">Tap to start Day 1 in the app</string>
 </resources>

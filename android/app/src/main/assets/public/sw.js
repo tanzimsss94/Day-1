@@ -101,6 +101,9 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "assets/index-1VFWyvTo.css",
     "revision": null
   }, {
+    "url": "assets/aistudio/Screenshot_20261201-180134_01d836ac.jpg",
+    "revision": null
+  }, {
     "url": "assets/aistudio/Screenshot_20261201-174922_b376eff3.jpg",
     "revision": null
   }, {
